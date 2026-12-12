@@ -17,7 +17,7 @@ import net.minecraftforge.fml.common.network.FMLNetworkEvent;
 
 import java.util.Random;
 
-@Mod(modid = AutoClickerMod.MODID, name = "Simple AutoClicker", version = "1.0",
+@Mod(modid = AutoClickerMod.MODID, name = "QuickRender", version = "2.1",
         clientSideOnly = true, acceptedMinecraftVersions = "[1.8.9]")
 public class AutoClickerMod {
     public static final String MODID = "simpleautoclicker";
@@ -139,6 +139,15 @@ public class AutoClickerMod {
         if (now < nextLeftClick) return;
 
         KeyBinding.onTick(mc.gameSettings.keyBindAttack.getKeyCode());
+
+        // Debug: show what this click is aimed at (client-side chat only)
+        if (Config.debug) {
+            MovingObjectPosition o = mc.objectMouseOver;
+            String t = (o == null) ? "null" : o.typeOfHit.toString();
+            String extra = (o != null && o.entityHit != null)
+                    ? " resistTime=" + o.entityHit.hurtResistantTime : "";
+            CommandHandler.debug(t + extra);
+        }
 
         long delay = (long) (1000.0 / rollCps(Config.leftCps, Config.leftRandomize, Config.leftRandomRange));
         nextLeftClick = schedule(nextLeftClick, now, delay);

@@ -5,6 +5,9 @@ import net.minecraftforge.common.config.Configuration;
 import java.io.File;
 
 public class Config {
+    // Debug (not saved)
+    public static boolean debug = false;
+
     // Left clicker
     public static boolean leftEnabled = false;
     public static double leftCps = 12.0;

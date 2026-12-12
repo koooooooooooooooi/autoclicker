@@ -24,6 +24,10 @@ public class CommandHandler {
         }
     }
 
+    public static void debug(String s) {
+        msg("\u00a78[debug] " + s);
+    }
+
     private static String onOff(boolean b) {
         return b ? "\u00a7aON\u00a7f" : "\u00a7cOFF\u00a7f";
     }
@@ -59,6 +63,11 @@ public class CommandHandler {
         }
         if (a[1].equals("status")) {
             status();
+            return;
+        }
+        if (a[1].equals("debug")) {
+            Config.debug = !Config.debug;
+            msg("Debug: " + onOff(Config.debug));
             return;
         }
         if (a[1].equals("left")) {
@@ -213,6 +222,7 @@ public class CommandHandler {
         msg("\u00a7e~autoclicker right randomization enable\u00a7f / \u00a7edisable\u00a7f - randomization on/off");
         msg("\u00a7e~autoclicker right sword enable\u00a7f / \u00a7edisable\u00a7f - not on sword (don't right click while holding a sword)");
         msg("\u00a7e~autoclicker status\u00a7f - show current settings");
+        msg("\u00a7e~autoclicker debug\u00a7f - print what each click hits (client-side)");
     }
 
     private static void status() {
@@ -225,5 +235,6 @@ public class CommandHandler {
         msg("CPS: \u00a7e" + fmt(Config.rightCps) + "\u00a7f | Randomization: " + onOff(Config.rightRandomize)
                 + " (+-" + fmt(Config.rightRandomRange) + ")");
         msg("Not on sword: " + onOff(Config.rightNotOnSword));
+        msg("Debug: " + onOff(Config.debug));
     }
 }
